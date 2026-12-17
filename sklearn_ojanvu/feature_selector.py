@@ -251,3 +251,7 @@ class OjanvuFeatureSelector(SelectorMixin, BaseEstimator):
         summary["receipt_url"] = self.receipt_url_
         summary["job_id"] = self.job_id_
         return summary
+
+
+QuantumFeatureSelector = OjanvuFeatureSelector
+

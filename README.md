@@ -46,10 +46,22 @@ pip install sklearn-ojanvu
 pip install "sklearn-ojanvu[langchain]"
 ```
 
-Every run executes live on **Ojanvu Planck 2 quantum hardware** and returns a public cryptographic verification receipt (`https://cloud.ojanvu.com/verify?job=...`). Get a free API key at **[cloud.ojanvu.com](https://cloud.ojanvu.com)** (`API & SDK` tab) and export it:
+Every run executes live on **Ojanvu Planck 2 quantum hardware** and returns a public cryptographic verification receipt (`https://cloud.ojanvu.com/verify?job=...`).
+
+**How to set your free Ojanvu API key** (get one at **[cloud.ojanvu.com](https://cloud.ojanvu.com)** → **API & SDK** tab):
 
 ```bash
+# Option 1: Terminal / Linux / macOS
 export OJANVU_API_KEY="oj_live_..."
+```
+```python
+# Option 2: Python / Jupyter / Google Colab
+import os
+os.environ["OJANVU_API_KEY"] = "oj_live_..."
+
+# Option 3: Pass directly to the selector
+from sklearn_ojanvu import QuantumFeatureSelector
+selector = QuantumFeatureSelector(k=20, api_key="oj_live_...")
 ```
 
 ---
@@ -62,11 +74,11 @@ export OJANVU_API_KEY="oj_live_..."
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier
-from sklearn_ojanvu import OjanvuFeatureSelector
+from sklearn_ojanvu import QuantumFeatureSelector
 
 pipe = Pipeline([
     ("scaler", StandardScaler()),
-    ("select", OjanvuFeatureSelector(k=20)),  # 1-line drop-in for SelectKBest(k=20)
+    ("select", QuantumFeatureSelector(k=20)),  # 1-line quantum drop-in for SelectKBest(k=20)
     ("clf", RandomForestClassifier(random_state=42)),
 ])
 
@@ -79,9 +91,9 @@ print("Verified Planck 2 receipt:", pipe.named_steps["select"].receipt_url_)
 
 ```python
 from langchain.retrievers import ContextualCompressionRetriever
-from sklearn_ojanvu.langchain import OjanvuDocumentCompressor
+from sklearn_ojanvu.langchain import QuantumDocumentCompressor
 
-compressor = OjanvuDocumentCompressor(
+compressor = QuantumDocumentCompressor(
     embeddings=embeddings,
     k=10,
     max_tokens=2000,  # Optional strict LLM input token budget
@@ -98,9 +110,9 @@ print("Verified Planck 2 receipt:", compressor.receipt_url_)
 ### C. Framework-Agnostic RAG (Plain Python / OpenAI / FAISS / Pinecone / Chroma)
 
 ```python
-from sklearn_ojanvu import OjanvuContextSelector
+from sklearn_ojanvu import QuantumContextSelector
 
-selector = OjanvuContextSelector(k=10, max_tokens=2000)
+selector = QuantumContextSelector(k=10, max_tokens=2000)
 top_chunks = selector.select(
     query_embedding=q_emb,
     chunk_embeddings=doc_embs,
@@ -113,7 +125,7 @@ print("Verified Planck 2 receipt:", selector.receipt_url_)
 ### D. Built-In Classical vs. Planck 2 Benchmark
 
 ```python
-report = OjanvuFeatureSelector(k=20).compare(X, y)
+report = QuantumFeatureSelector(k=20).compare(X, y)
 print(report)
 ```
 

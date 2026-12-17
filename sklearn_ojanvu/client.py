@@ -92,7 +92,7 @@ class OjanvuQuboClient:
             headers={
                 "X-API-Key": key,
                 "Content-Type": "application/json",
-                "User-Agent": "sklearn-ojanvu/0.1.0",
+                "User-Agent": "sklearn-ojanvu/0.1.1",
             },
         )
         t0 = time.perf_counter()

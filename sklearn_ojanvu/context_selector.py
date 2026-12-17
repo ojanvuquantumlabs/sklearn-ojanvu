@@ -217,3 +217,7 @@ class OjanvuContextSelector:
             "job_id": self.job_id_,
             "receipt_url": self.receipt_url_,
         }
+
+
+QuantumContextSelector = OjanvuContextSelector
+

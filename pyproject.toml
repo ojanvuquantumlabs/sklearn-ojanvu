@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sklearn-ojanvu"
-version = "0.1.0"
+version = "0.1.1"
 description = "Quantum-accelerated scikit-learn feature selection and RAG context compression powered by Ojanvu Planck 2 room-temperature 512-variable all-to-all optical QUBO hardware."
 readme = "README.md"
 license = "Apache-2.0"

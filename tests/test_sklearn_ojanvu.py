@@ -11,9 +11,21 @@ from sklearn.model_selection import GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 
-from sklearn_ojanvu import OjanvuContextSelector, OjanvuFeatureSelector, OjanvuQuboClient
+from sklearn_ojanvu import (
+    OjanvuContextSelector,
+    OjanvuFeatureSelector,
+    OjanvuQuboClient,
+    QuantumContextSelector,
+    QuantumFeatureSelector,
+)
 from sklearn_ojanvu.client import OjanvuQuboResult
-from sklearn_ojanvu.langchain import OjanvuDocumentCompressor
+from sklearn_ojanvu.langchain import OjanvuDocumentCompressor, QuantumDocumentCompressor
+
+
+def test_quantum_aliases_exported():
+    assert QuantumFeatureSelector is OjanvuFeatureSelector
+    assert QuantumContextSelector is OjanvuContextSelector
+    assert QuantumDocumentCompressor is OjanvuDocumentCompressor
 
 
 def _stub_qubo_solve(self, Q, shots=100, annealing_steps=60, name="test"):

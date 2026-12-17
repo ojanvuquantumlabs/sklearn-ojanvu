@@ -79,3 +79,7 @@ class OjanvuDocumentCompressor(_BaseCompressor):
             chunks=docs,
             token_counts=tok_counts,
         )
+
+
+QuantumDocumentCompressor = OjanvuDocumentCompressor
+
