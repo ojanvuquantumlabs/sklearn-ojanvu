@@ -82,6 +82,9 @@ class OjanvuContextSelector:
 
         E_sub = E_norm[cand_idx]
         rel = rel_full[cand_idx]
+        rel_min, rel_max = float(np.min(rel)), float(np.max(rel))
+        if rel_max > rel_min + 1e-12:
+            rel = (rel - rel_min) / (rel_max - rel_min)
         n = len(cand_idx)
 
         sim_mat = np.clip(E_sub @ E_sub.T, 0.0, 1.0)
