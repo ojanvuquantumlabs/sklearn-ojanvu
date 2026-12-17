@@ -119,6 +119,10 @@ print(report)
 
 ---
 
+## Contributing & Releases
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, testing, version bumping, and automated PyPI release instructions.
+
 ## License
 
 Apache-2.0 — see [LICENSE](LICENSE). Built by [Ojanvu Quantum Labs](https://www.ojanvu.com).
