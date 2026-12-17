@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sklearn-ojanvu"
+version = "0.1.0"
+description = "Quantum-accelerated scikit-learn feature selection and RAG context compression powered by Ojanvu Planck 2 room-temperature 512-variable all-to-all optical QUBO hardware."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Ojanvu Quantum Labs", email = "contact@ojanvu.com" }
+]
+requires-python = ">=3.9"
+keywords = [
+    "quantum computing",
+    "quantum machine learning",
+    "scikit-learn",
+    "feature selection",
+    "QUBO",
+    "mRMR",
+    "RAG",
+    "LangChain",
+    "Ojanvu",
+    "Planck 2",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.23",
+    "scikit-learn>=1.2",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.2"]
+dev = ["pytest>=7.0", "build", "twine"]
+
+[project.urls]
+Homepage = "https://www.ojanvu.com/ecosystem/"
+Documentation = "https://github.com/ojanvuquantumlabs/sklearn-ojanvu#readme"
+Repository = "https://github.com/ojanvuquantumlabs/sklearn-ojanvu"
+Issues = "https://github.com/ojanvuquantumlabs/sklearn-ojanvu/issues"
+
+[tool.setuptools.packages.find]
+include = ["sklearn_ojanvu*"]
